@@ -1,0 +1,197 @@
+Distributed Application Using Remote Procedure Call (RPC) for Factorial Computation
+Aim
+
+To design a distributed application using RPC where:
+
+Client sends an integer to the server
+Server calculates factorial
+Server returns result to client
+Objective
+Understand client-server communication
+Learn remote computation using RPC
+Implement distributed computing application
+What is RPC?
+
+RPC stands for:
+
+Remote Procedure Call
+
+RPC allows a program on one computer to call a function on another computer through a network.
+
+Simple Definition
+
+“RPC is a communication technique where a client remotely calls functions available on a server.”
+
+Factorial Formula
+
+Factorial of a number is:
+
+n!=n×(n−1)×(n−2)×...×1
+
+Example:
+
+5!=5×4×3×2×1=120
+
+Working of RPC Factorial System
+Step 1 — Client Sends Number
+
+Client sends integer to server.
+
+Example:
+
+5
+Step 2 — Server Receives Request
+
+Server accepts number from client.
+
+Step 3 — Server Calculates Factorial
+
+Server computes:
+
+5! = 120
+Step 4 — Server Sends Result
+
+Server returns:
+
+120
+
+to client.
+
+Step 5 — Client Displays Result
+
+Output:
+
+Factorial = 120
+Architecture
+Client
+   ↓ Request
+Server
+   ↓ Response
+Client
+Components of RPC System
+Component	Responsibility
+Client	Sends integer request
+RPC Protocol	Communication between client and server
+Server	Calculates factorial
+Network	Transfers request and response
+Client Responsibilities
+Accept user input
+Send request to server
+Receive result
+Display output
+Server Responsibilities
+Accept request from client
+Perform factorial computation
+Return result
+Advantages of RPC
+
+✅ Simple communication
+✅ Distributed processing
+✅ Faster execution
+✅ Client-server architecture
+✅ Code reusability
+
+Disadvantages of RPC
+
+❌ Network dependency
+❌ Server failure affects client
+❌ Security concerns
+❌ Harder debugging
+
+Applications of RPC
+Distributed systems
+Cloud computing
+Banking systems
+Remote services
+Client-server applications
+Error Handling in RPC
+
+Errors may occur due to:
+
+Invalid input
+Server not available
+Network issue
+
+Example:
+
+Input:
+
+-5
+
+Server sends error:
+
+Invalid number
+Algorithm
+Client Side
+Start
+Enter integer
+Send number to server
+Receive factorial result
+Display result
+Stop
+Server Side
+Start server
+Wait for client request
+Receive integer
+Calculate factorial
+Send result to client
+Repeat
+Pseudocode
+Client
+Read integer
+Send integer to server
+Receive factorial result
+Display result
+Server
+Receive integer
+Calculate factorial
+Send result back
+Example
+Input
+Number = 6
+Processing
+
+6!=6×5×4×3×2×1=720
+
+Output
+Factorial = 720
+Features of Distributed RPC System
+Remote computation
+Network communication
+Client-server model
+Scalability
+Platform independence
+How to Explain in Viva
+
+You can say:
+
+“In this RPC-based distributed application, the client sends an integer to the server remotely. The server calculates factorial and returns the result to the client through RPC communication.”
+
+Important Viva Questions
+Q1. What is RPC?
+
+Answer:
+
+“RPC allows remote function calling between client and server over a network.”
+
+Q2. Why use RPC?
+
+Answer:
+
+“To perform remote computations in distributed systems.”
+
+Q3. What is distributed computing?
+
+Answer:
+
+“Multiple computers work together to complete tasks.”
+
+Q4. What does server do?
+
+Answer:
+
+“Server performs factorial computation and sends result.”
+
+Conclusion
+
+RPC simplifies communication in distributed systems by allowing remote function calls between client and server. In this application, factorial computation is performed remotely on the server and the result is returned to the client efficiently.

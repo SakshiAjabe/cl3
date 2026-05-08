@@ -1,0 +1,67 @@
+Q1. What is DEAP?
+
+Answer:
+
+“DEAP is a Python framework for implementing evolutionary and genetic algorithms.”
+
+Q2. Why is DEAP used?
+
+Answer:
+
+“It simplifies optimization and evolutionary algorithm implementation.”
+
+Q3. What algorithms does DEAP support?
+
+Answer:
+
+“Genetic algorithms, evolutionary strategies, and genetic programming.”
+
+
+DEAP (Distributed Evolutionary Algorithms in Python)
+
+DEAP stands for:
+
+Distributed Evolutionary Algorithms in Python
+
+It is a Python library used for:
+
+Genetic Algorithms
+Evolutionary Algorithms
+Optimization problems
+Artificial Intelligence research
+Simple Definition
+
+“DEAP is a Python framework used to implement evolutionary and genetic algorithms easily.”
+
+Purpose of DEAP
+
+DEAP helps developers:
+
+create optimization algorithms
+solve complex problems
+simulate natural evolution
+Features of DEAP
+
+✅ Easy to use
+✅ Flexible framework
+✅ Supports Genetic Algorithms
+✅ Supports parallel processing
+✅ Useful for AI and optimization
+
+Algorithms Supported by DEAP
+Genetic Algorithm (GA)
+Evolutionary Strategy
+Genetic Programming
+Differential Evolution
+Working of DEAP
+Generate Population
+       ↓
+Evaluate Fitness
+       ↓
+Selection
+       ↓
+Crossover
+       ↓
+Mutation
+       ↓
+New Generation

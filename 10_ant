@@ -1,0 +1,510 @@
+# ============================================================
+# ANT COLONY OPTIMIZATION (ACO) FOR TRAVELING SALESMAN PROBLEM
+# ============================================================
+
+# Import required libraries
+import numpy as np
+import random
+
+
+# ============================================================
+# DISTANCE MATRIX
+# ============================================================
+# This matrix stores distances between cities.
+#
+# Example:
+# distance_matrix[0][1] = 10
+# means distance from city 0 to city 1 is 10
+#
+# Diagonal values are 0 because distance from a city
+# to itself is always 0.
+# ============================================================
+
+distance_matrix = np.array([
+    [0, 10, 12, 11, 14],
+    [10, 0, 13, 15, 8],
+    [12, 13, 0, 9, 14],
+    [11, 15, 9, 0, 16],
+    [14, 8, 14, 16, 0]
+])
+
+
+# ============================================================
+# PARAMETERS OF ANT COLONY OPTIMIZATION
+# ============================================================
+
+# Number of ants used in each iteration
+num_ants = 5
+
+# Number of times the algorithm will run
+num_iterations = 100
+
+# Alpha:
+# Controls importance of pheromone trail
+# Higher alpha -> ants follow pheromone more strongly
+alpha = 1
+
+# Beta:
+# Controls importance of distance heuristic
+# Higher beta -> ants prefer shorter distances
+beta = 2
+
+# Evaporation rate:
+# Pheromone decreases after every iteration
+# Helps avoid getting stuck in local optimum
+evaporation = 0.5
+
+# Q:
+# Constant used while updating pheromones
+Q = 100
+
+# Total number of cities
+num_cities = len(distance_matrix)
+
+
+# ============================================================
+# PHEROMONE MATRIX
+# ============================================================
+# Initially all paths have equal pheromone value = 1
+#
+# pheromone[i][j]
+# stores pheromone amount between city i and city j
+# ============================================================
+
+pheromone = np.ones((num_cities, num_cities))
+
+
+# ============================================================
+# FUNCTION TO CALCULATE TOTAL DISTANCE OF A ROUTE
+# ============================================================
+# Example route:
+# [0, 2, 1, 4, 3]
+#
+# Distance calculated:
+# 0 -> 2
+# 2 -> 1
+# 1 -> 4
+# 4 -> 3
+# 3 -> 0  (return to starting city)
+# ============================================================
+
+def calculate_distance(route):
+
+    # Variable to store total distance
+    total_distance = 0
+
+    # Traverse route city by city
+    for i in range(len(route) - 1):
+
+        # Add distance between current city and next city
+        total_distance += distance_matrix[route[i]][route[i + 1]]
+
+    # Add distance from last city back to starting city
+    total_distance += distance_matrix[route[-1]][route[0]]
+
+    # Return total route distance
+    return total_distance
+
+
+# ============================================================
+# FUNCTION TO CHOOSE NEXT CITY
+# ============================================================
+# Ant selects next city using:
+#
+# Probability Formula:
+#
+# P(i,j) =
+# (pheromone ^ alpha) * (heuristic ^ beta)
+#
+# Heuristic = 1 / distance
+#
+# Higher pheromone and shorter distance
+# means higher probability.
+# ============================================================
+
+def choose_next_city(current_city, unvisited):
+
+    # List to store probabilities
+    probabilities = []
+
+    # Calculate probability for every unvisited city
+    for city in unvisited:
+
+        # ====================================================
+        # PHEROMONE VALUE
+        # ====================================================
+        # tau = pheromone strength between cities
+        # ====================================================
+
+        tau = pheromone[current_city][city] ** alpha
+
+        # ====================================================
+        # HEURISTIC VALUE
+        # ====================================================
+        # eta = 1 / distance
+        # Smaller distance gives larger heuristic value
+        # ====================================================
+
+        eta = (1 / distance_matrix[current_city][city]) ** beta
+
+        # ====================================================
+        # COMBINED PROBABILITY VALUE
+        # ====================================================
+
+        probabilities.append(tau * eta)
+
+    # Convert probabilities list into numpy array
+    probabilities = np.array(probabilities)
+
+    # Normalize probabilities
+    # Sum of all probabilities becomes 1
+    probabilities = probabilities / probabilities.sum()
+
+    # ========================================================
+    # RANDOMLY SELECT NEXT CITY
+    # ========================================================
+    # random.choices() selects city based on probabilities
+    # Cities with larger probabilities are more likely selected
+    # ========================================================
+
+    next_city = random.choices(
+        unvisited,
+        weights=probabilities
+    )[0]
+
+    return next_city
+
+
+# ============================================================
+# MAIN ANT COLONY OPTIMIZATION ALGORITHM
+# ============================================================
+
+# Variable to store best route found
+best_route = None
+
+# Variable to store minimum distance found
+best_distance = float('inf')
+
+
+# ============================================================
+# ITERATIONS START
+# ============================================================
+
+for iteration in range(num_iterations):
+
+    # Store all routes generated in this iteration
+    all_routes = []
+
+    # Store distances of all routes
+    all_distances = []
+
+    # ========================================================
+    # EACH ANT CREATES A ROUTE
+    # ========================================================
+
+    for ant in range(num_ants):
+
+        # Randomly choose starting city
+        start_city = random.randint(0, num_cities - 1)
+
+        # Route initially contains only starting city
+        route = [start_city]
+
+        # Create list of all cities
+        unvisited = list(range(num_cities))
+
+        # Remove starting city from unvisited list
+        unvisited.remove(start_city)
+
+        # ====================================================
+        # BUILD COMPLETE ROUTE
+        # ====================================================
+
+        while unvisited:
+
+            # Current city is last city in route
+            current_city = route[-1]
+
+            # Select next city using probability rule
+            next_city = choose_next_city(
+                current_city,
+                unvisited
+            )
+
+            # Add selected city to route
+            route.append(next_city)
+
+            # Remove selected city from unvisited list
+            unvisited.remove(next_city)
+
+        # ====================================================
+        # CALCULATE DISTANCE OF COMPLETED ROUTE
+        # ====================================================
+
+        distance = calculate_distance(route)
+
+        # Store route and distance
+        all_routes.append(route)
+        all_distances.append(distance)
+
+        # ====================================================
+        # UPDATE GLOBAL BEST ROUTE
+        # ====================================================
+
+        if distance < best_distance:
+
+            best_distance = distance
+            best_route = route
+
+    # ========================================================
+    # PHEROMONE EVAPORATION
+    # ========================================================
+    # Existing pheromone decreases after each iteration
+    #
+    # Prevents unlimited pheromone accumulation
+    # Encourages exploration of new paths
+    # ========================================================
+
+    pheromone *= (1 - evaporation)
+
+    # ========================================================
+    # PHEROMONE UPDATE
+    # ========================================================
+    # Better routes deposit more pheromone
+    #
+    # Formula:
+    # pheromone += Q / distance
+    #
+    # Shorter distance => larger pheromone increase
+    # ========================================================
+
+    for route, distance in zip(all_routes, all_distances):
+
+        # Traverse all edges in route
+        for i in range(len(route) - 1):
+
+            # Current city
+            a = route[i]
+
+            # Next city
+            b = route[i + 1]
+
+            # Add pheromone on edge a -> b
+            pheromone[a][b] += Q / distance
+
+            # Since graph is undirected,
+            # also update b -> a
+            pheromone[b][a] += Q / distance
+
+
+# ============================================================
+# FINAL OUTPUT
+# ============================================================
+
+print("===================================")
+print(" ANT COLONY OPTIMIZATION RESULT ")
+print("===================================")
+
+# Print best route found
+print("Best Route Found:")
+print(best_route)
+
+# Print minimum distance
+print("\nShortest Distance:")
+print(best_distance)
+
+
+
+
+# Introduce Ant Colony Optimization
+
+# Say:
+
+# “To solve this problem, we use Ant Colony Optimization, which is a nature-inspired algorithm based on the behavior of real ants.”
+
+# 3. Explain Real Ant Behavior
+
+# This is the most important part.
+
+# Say:
+
+# “Real ants search for food and leave a chemical substance called pheromone on the path.
+# Other ants follow paths with stronger pheromone concentration.
+# Shorter paths get more pheromone because ants travel faster on them.
+# Over time, all ants start following the shortest path.”
+
+# 4. Connect Real Ants to Algorithm
+
+# Say:
+
+# “Similarly, in our algorithm:
+
+# Cities are treated as nodes
+# Artificial ants travel between cities
+# Every ant creates a complete route
+# Better routes receive more pheromone
+# Poor routes lose pheromone due to evaporation”
+# 5. Explain Input
+
+# Show the distance matrix:
+
+# distance = [
+#  [0, 10, 15, 20],
+#  [10, 0, 35, 25],
+#  [15, 35, 0, 30],
+#  [20, 25, 30, 0]
+# ]
+
+# Then say:
+
+# “This matrix stores distances between cities.”
+
+# Example:
+
+# Distance from city 0 to city 1 is 10
+# Distance from city 1 to city 3 is 25
+# 6. Explain Algorithm Flow
+# Step 1 — Initialize Pheromone
+
+# Say:
+
+# “Initially all paths have equal pheromone value.”
+
+# Step 2 — Ant Starts Traveling
+
+# Say:
+
+# “Each ant starts from a random city.”
+
+# Example:
+
+# Start = City 0
+# Step 3 — Select Next City
+
+# Say:
+
+# “The ant selects the next city using:
+
+# Pheromone value
+# Distance between cities”
+# 7. Explain Probability Formula
+
+# Say:
+
+# “Higher pheromone and shorter distance increase the chance of selecting a path.”
+
+# Formula:
+
+# P
+# ij
+# 	​
+
+# =
+# ∑(τ
+# ij
+# 	​
+
+# )
+# α
+# (η
+# ij
+# 	​
+
+# )
+# β
+# (τ
+# ij
+# 	​
+
+# )
+# α
+# (η
+# ij
+# 	​
+
+# )
+# β
+# 	​
+
+
+# Then explain symbols:
+
+# τ = pheromone
+# η = heuristic value
+# η=1/distance
+# α = pheromone importance
+# β = distance importance
+# 8. Explain Route Creation
+
+# Example:
+
+# 0 → 1 → 3 → 2 → 0
+
+# Say:
+
+# “The ant visits all cities exactly once and returns to the starting city.”
+
+# 9. Explain Distance Calculation
+
+# Show:
+
+# Path	Distance
+# 0 → 1	10
+# 1 → 3	25
+# 3 → 2	30
+# 2 → 0	15
+
+# Total:
+
+# 10+25+30+15=80
+
+# Then say:
+
+# “The total route distance is 80.”
+
+# 10. Explain Pheromone Update
+
+# Say:
+
+# “Shorter routes receive more pheromone, so future ants are more likely to choose those paths.”
+
+# Formula:
+
+# τ=τ+
+# L
+# Q
+# 	​
+
+
+# 11. Explain Evaporation
+
+# Say:
+
+# “Pheromone evaporation prevents ants from always choosing the same path and helps explore new paths.”
+
+# Formula:
+
+# τ=(1−ρ)τ
+
+# 12. Explain Final Output
+
+# Example:
+
+# Best Path = [0, 1, 3, 2]
+# Shortest Distance = 80
+
+# Say:
+
+# “After many iterations, the algorithm finds the shortest route with minimum distance.”
+
+# 13. Conclusion
+
+# Say:
+
+# “Ant Colony Optimization is useful for solving optimization problems like route optimization, scheduling, and network routing. It is inspired by natural intelligence and provides near-optimal solutions efficiently.”
+
+# 1-Minute Viva Explanation
+
+# You can directly speak this:
+
+# “Ant Colony Optimization is a nature-inspired algorithm based on the behavior of ants. Ants leave pheromone trails while searching for food, and shorter paths accumulate more pheromone. In the Traveling Salesman Problem, artificial ants create routes between cities. The next city is selected using pheromone and distance information. After every iteration, pheromones are updated and evaporated. Gradually, the algorithm converges toward the shortest possible route.”

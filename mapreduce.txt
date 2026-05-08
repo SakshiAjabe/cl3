@@ -1,0 +1,162 @@
+1. What is MapReduce and How Does It Work?
+
+MapReduce is a programming model used for processing large amounts of data in distributed systems.
+
+It works by dividing a big task into smaller tasks and processing them on multiple computers.
+
+Simple Definition
+
+“MapReduce is a technique used to process large data sets using distributed computing.”
+
+Two Main Phases of MapReduce
+1. Map Phase
+
+Mapper reads input data and converts it into key-value pairs.
+
+Example:
+
+Input:
+
+2018,32
+
+Mapper Output:
+
+(2018,32)
+2. Reduce Phase
+
+Reducer processes grouped data and produces final result.
+
+Example:
+
+2018 → Average Temperature = 33.5
+Working of MapReduce
+Input Data
+    ↓
+Map Phase
+    ↓
+Shuffle and Sort
+    ↓
+Reduce Phase
+    ↓
+Final Output
+Example
+
+Weather data processing:
+
+Mapper generates year-temperature pairs
+Shuffle groups temperatures year-wise
+Reducer calculates average temperature
+2. Advantages of Using MapReduce for Large-Scale Data
+
+MapReduce is useful for big data processing.
+
+Advantages
+1. Handles Large Data
+
+Can process millions of records efficiently.
+
+2. Distributed Processing
+
+Multiple computers process data simultaneously.
+
+This improves speed.
+
+3. Scalability
+
+More systems can be added easily when data increases.
+
+4. Fault Tolerance
+
+If one machine fails:
+
+another machine continues processing
+5. Faster Processing
+
+Large tasks are divided into smaller tasks.
+
+6. Simple Programming Model
+
+Easy to understand:
+
+Map
+Reduce
+Example
+
+Instead of one computer processing 1 TB data:
+
+many computers process smaller parts together
+3. How Does Data Shuffling Occur in MapReduce and Why is It Important?
+
+Shuffling is the process between:
+
+Map phase
+Reduce phase
+What Happens in Shuffling?
+
+Mapper generates key-value pairs.
+
+Example:
+
+(2018,32)
+(2018,35)
+(2019,28)
+
+Shuffling groups same keys together:
+
+2018 → [32,35]
+2019 → [28]
+Why Shuffling is Important
+
+Reducer needs grouped data.
+
+Without shuffling:
+
+reducer cannot process related values together
+Working of Shuffle
+Map Output
+      ↓
+Group Same Keys
+      ↓
+Send Grouped Data to Reducer
+Example in Weather Project
+
+Mapper Output:
+
+(2020,40)
+(2020,38)
+(2021,25)
+
+After Shuffling:
+
+2020 → [40,38]
+2021 → [25]
+
+Reducer calculates averages easily.
+
+Importance of Shuffling
+
+✅ Groups related data
+✅ Organizes mapper output
+✅ Helps reducer processing
+✅ Improves efficiency
+
+Important Viva Answers
+What is MapReduce?
+
+“MapReduce is a distributed programming model used for processing large-scale data.”
+
+What is Mapper?
+
+“Mapper converts input data into key-value pairs.”
+
+What is Reducer?
+
+“Reducer processes grouped data and produces final output.”
+
+What is Shuffling?
+
+“Shuffling groups similar keys together before reducer phase.”
+
+Conclusion
+
+MapReduce is an efficient distributed computing model for processing big data. The map phase generates key-value pairs, shuffling organizes data, and the reduce phase produces final results efficiently across multiple systems

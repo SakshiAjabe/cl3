@@ -1,0 +1,193 @@
+What are Load Balancers? 
+In case multiple servers are present the incoming request coming to the system needs to be directed to 
+one of the multiple servers. We should ensure that every server gets an equal number of requests. The 
+requests must be distributed in a uniform manner across all the servers. The component which is 
+responsible for distributing these incoming requests uniformly across the servers is known as Load 
+Balancer. A Load Balancer acts as a layer between the incoming requests coming from the user and 
+multiple servers present in the system.
+
+1. What are the Common Load Balancing Algorithms?
+Load balancing algorithms are methods used to distribute work among multiple servers.
+Their goal is:
+
+
+avoid overloading one server
+
+
+improve performance
+
+
+increase efficiency
+
+
+
+Common Load Balancing Algorithms
+
+1. Round Robin
+
+
+Requests are distributed one by one to servers in sequence.
+
+
+Example:
+Request 1 → Server ARequest 2 → Server BRequest 3 → Server C
+Then repeat again.
+
+2. Weighted Round Robin
+
+
+Servers with higher capacity get more requests.
+
+
+Powerful servers handle more load.
+
+3. Least Connections
+
+
+Request goes to server with minimum active connections.
+
+
+
+4. Random Algorithm
+
+
+Requests are sent randomly to servers.
+
+
+
+5. IP Hash
+
+
+Client IP address decides which server receives request.
+
+
+Same client usually connects to same server.
+
+6. Least Response Time
+
+
+Request goes to server responding fastest.
+
+
+
+2. How Does the Round-Robin Algorithm Distribute Requests Among Servers?
+Round Robin distributes requests sequentially.
+Each new request goes to next server.
+
+Example
+Suppose there are 3 servers:
+Server AServer BServer C
+Requests are distributed like this:
+Request 1 → Server ARequest 2 → Server BRequest 3 → Server CRequest 4 → Server ARequest 5 → Server B
+
+Working
+Client Requests        ↓Load Balancer        ↓A → B → C → A → B
+
+Advantages of Round Robin
+✅ Simple
+✅ Easy to implement
+✅ Equal distribution of requests
+
+Disadvantages
+❌ Does not check server capacity
+❌ Slow server may still get equal requests
+
+3. How Does Load Balancing Contribute to Scalability and Efficiency of a Distributed System?
+Load balancing improves distributed systems by distributing workload properly.
+
+1. Improves Scalability
+Scalability means system can handle increasing users or requests.
+Load balancer:
+
+
+distributes requests among many servers
+
+
+allows adding more servers easily
+
+
+Example:
+1 server → limited users5 servers → more users handled
+
+2. Improves Efficiency
+Without load balancing:
+
+
+one server may become overloaded
+
+
+other servers remain idle
+
+
+Load balancing:
+
+
+uses all servers efficiently
+
+
+reduces waiting time
+
+
+
+3. Increases Performance
+Requests are processed faster because workload is shared.
+
+4. Provides Fault Tolerance
+If one server fails:
+
+
+load balancer redirects traffic to other servers
+
+
+System continues working.
+
+5. Better Resource Utilization
+CPU, memory, and network resources are used properly.
+
+Example of Distributed System
+Users   ↓Load Balancer   ↓---------------------|    |    |    |S1   S2   S3   S4
+Requests are shared among all servers.
+
+Real-Life Example
+Think of supermarket billing counters.
+Without load balancing:
+
+
+all customers stand in one line
+
+
+With load balancing:
+
+
+customers are distributed among many counters
+
+
+Result:
+✅ Faster service
+✅ Less waiting time
+
+Important Viva Answers
+What is load balancing?
+
+“Load balancing distributes workload among multiple servers.”
+
+
+What is Round Robin?
+
+“Round Robin distributes requests sequentially among servers.”
+
+
+Why is load balancing important?
+
+“It improves scalability, efficiency, performance, and fault tolerance in distributed systems.”
+
+
+One-Line Definitions
+Load Balancing
+
+“Load balancing is the process of distributing workload among multiple servers.”
+
+
+Round Robin
+
+“Round Robin sends requests to servers one after another in sequence.”

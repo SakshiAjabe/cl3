@@ -1,0 +1,237 @@
+1. What is Java RMI and how does it facilitate communication between distributed Java applications?
+RMI stands for:
+Remote Method Invocation
+It is a Java technology that allows one Java program to call methods of another Java program running on a different computer.
+
+Simple Definition
+
+“RMI allows a client to call methods available on a remote server through a network.”
+
+
+How RMI Facilitates Communication
+
+
+Client sends request to server
+
+
+Server processes request
+
+
+Server sends result back
+
+
+Communication happens automatically using Java RMI.
+
+Example
+Client sends:
+Hello + World
+Server performs concatenation:
+HelloWorld
+and sends result back.
+
+2. Explain the Client-Server Architecture in RMI
+In RMI, communication happens using client-server architecture.
+
+Client
+
+
+Requests services
+
+
+Calls remote methods
+
+
+Receives results
+
+
+
+Server
+
+
+Provides services
+
+
+Executes methods
+
+
+Sends responses
+
+
+
+Architecture Diagram
+Client   ↓ RequestRMI Registry   ↓Server   ↑ Response
+
+Working
+
+
+Server registers remote object
+
+
+Client searches object in RMI registry
+
+
+Client calls remote method
+
+
+Server executes method
+
+
+Result returned to client
+
+
+
+3. Role of Client and Server in RMI System
+Client Role
+
+
+Takes input from user
+
+
+Connects to remote server
+
+
+Calls remote methods
+
+
+Displays output
+
+
+Example:
+concatenate("Hello","World")
+
+Server Role
+
+
+Implements remote methods
+
+
+Performs actual computation
+
+
+Returns result to client
+
+
+Example:
+return s1 + s2;
+
+4. Steps Involved in Implementing RMI-Based Solution
+
+Step 1 — Create Remote Interface
+
+
+Declare remote methods
+
+
+Extend Remote interface
+
+
+Example:
+public interface MyInterface extends Remote
+
+Step 2 — Implement Interface
+
+
+Create implementation class
+
+
+Write method logic
+
+
+
+Step 3 — Create Server Program
+
+
+Create remote object
+
+
+Register object with RMI registry
+
+
+
+Step 4 — Start RMI Registry
+Command:
+rmiregistry
+
+Step 5 — Create Client Program
+
+
+Lookup remote object
+
+
+Call remote methods
+
+
+
+Step 6 — Run Application
+
+
+Start registry
+
+
+Run server
+
+
+Run client
+
+
+
+Complete Flow
+Remote Interface        ↓Implementation Class        ↓Server Registration        ↓RMI Registry        ↓Client Lookup        ↓Remote Method Call
+
+5. Process of Registering Remote Object with RMI Registry
+RMI Registry stores remote objects so clients can access them.
+
+Steps
+Step 1 — Create Remote Object
+Example:
+ConcatImpl obj = new ConcatImpl();
+
+Step 2 — Register Object
+Using:
+Naming.rebind("rmi://localhost/concat",obj);
+
+Meaning
+
+
+concat → object name
+
+
+Client uses this name to access server object
+
+
+
+Step 3 — Start Registry
+Command:
+rmiregistry
+
+Step 4 — Client Looks Up Object
+Naming.lookup("rmi://localhost/concat");
+
+Simple Explanation
+
+“The server stores remote object in RMI registry, and the client searches the object using its name.”
+
+
+Important Viva Answers
+What is RMI?
+
+“RMI is a Java technology used for remote communication between distributed Java applications.”
+
+
+What is RMI Registry?
+
+“RMI Registry stores references of remote objects.”
+
+
+What is Remote Interface?
+
+“It declares methods that can be accessed remotely.”
+
+
+Why Use RMI?
+
+“To perform remote computation and distributed communication.”
+
+
+Conclusion
+RMI simplifies distributed computing in Java by allowing clients to call methods on remote servers just like local methods. It provides efficient communication between distributed Java applications using client-server architecture and RMI registry.

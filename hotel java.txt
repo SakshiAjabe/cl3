@@ -1,0 +1,295 @@
+Algorithm
+Client Side
+
+
+Start client
+
+
+Enter choice
+
+
+Enter guest name
+
+
+Send request to server
+
+
+Receive response
+
+
+Display output
+
+
+
+Server Side
+
+
+Start server
+
+
+Register remote object
+
+
+Wait for client request
+
+
+Process booking/cancellation
+
+
+Send response back
+
+
+
+Steps to Run RMI Program
+
+Step 1 — Compile Java Files
+javac *.java
+
+Step 2 — Start RMI Registry
+rmiregistry
+
+Step 3 — Run Server
+java HotelServer
+
+Step 4 — Run Client
+java HotelClient
+
+Important Viva Questions
+Q1. What is RMI?
+Answer:
+
+“RMI is a Java technology used for remote communication between distributed applications.”
+
+
+Q2. What is RMI Registry?
+Answer:
+
+“RMI Registry stores references of remote objects.”
+
+
+Q3. What is distributed computing?
+Answer:
+
+“Multiple computers working together to perform tasks.”
+
+
+Q4. What are the operations in hotel booking system?
+Answer:
+
+“Room booking and booking cancellation.”
+
+
+Q5. What is the role of server?
+Answer:
+
+“Server manages booking information and processes client requests.”
+
+
+Conclusion
+The distributed hotel booking application uses Java RMI to enable remote communication between client and server. The server centrally manages hotel booking information, while clients remotely perform room booking and cancellation operations efficiently.
+
+
+1. Benefits of Using a Distributed Computing System for Hotel Booking Application
+
+A distributed system uses multiple computers connected through a network.
+
+For hotel booking systems, it provides many advantages.
+
+Benefits
+1. Faster Processing
+
+Multiple clients can access the server at the same time.
+
+Booking operations become faster.
+
+2. Centralized Data Management
+
+All booking information is stored on one server.
+
+Easy to:
+
+update records
+manage rooms
+maintain data
+3. Remote Access
+
+Customers can book rooms from different locations through network.
+
+4. Scalability
+
+More clients and servers can be added easily when users increase.
+
+5. Better Resource Sharing
+
+All clients use same centralized booking system.
+
+6. Easy Maintenance
+
+Server updates automatically affect all clients.
+
+2. Main Components of the System and Their Interaction
+
+The hotel booking system mainly contains:
+
+1. Client
+
+Client:
+
+sends booking request
+sends cancellation request
+displays result
+
+Example:
+
+Book room for Sakshi
+2. Server
+
+Server:
+
+manages hotel booking data
+processes requests
+returns response
+3. Remote Interface
+
+Defines remote methods accessible by client.
+
+Example:
+
+bookRoom()
+cancelBooking()
+4. RMI Registry
+
+Stores remote object references.
+
+Helps client locate server object.
+
+Interaction Diagram
+Client
+   ↓
+RMI Registry
+   ↓
+Hotel Server
+Interaction Process
+Server registers remote object
+Client searches object using RMI registry
+Client calls remote method
+Server processes request
+Server returns result
+3. What is Java RMI and How Does It Facilitate Communication?
+
+RMI stands for:
+
+Remote Method Invocation
+
+It is a Java technology used for communication between distributed Java applications.
+
+Simple Definition
+
+“RMI allows a Java client to call methods available on a remote Java server.”
+
+How RMI Works
+Step 1 — Server Creates Remote Object
+
+Server creates object containing methods.
+
+Step 2 — Register Object
+
+Server registers object with RMI registry.
+
+Step 3 — Client Looks Up Object
+
+Client searches remote object using registry.
+
+Step 4 — Remote Method Call
+
+Client calls method remotely.
+
+Example:
+
+bookRoom("Sakshi")
+Step 5 — Server Executes Method
+
+Server processes request and sends response.
+
+Communication Flow
+Client Request
+      ↓
+RMI Communication
+      ↓
+Server Processing
+      ↓
+Result Returned
+Advantages of RMI
+
+✅ Remote communication
+✅ Simplifies distributed applications
+✅ Object-oriented communication
+✅ Easy client-server interaction
+
+4. Necessary Methods in Remote Interface
+
+The remote interface defines methods accessible remotely.
+
+For hotel booking system, methods are:
+
+1. Book Room Method
+
+Used to book room for guest.
+
+Example:
+
+public String bookRoom(String guestName)
+2. Cancel Booking Method
+
+Used to cancel booking.
+
+Example:
+
+public String cancelBooking(String guestName)
+Complete Remote Interface Example
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+
+public interface HotelInterface
+        extends Remote
+{
+
+    public String bookRoom(
+            String guestName)
+
+            throws RemoteException;
+
+    public String cancelBooking(
+            String guestName)
+
+            throws RemoteException;
+}
+Why RemoteException is Used?
+
+Remote communication may fail because of:
+
+network issues
+server problems
+
+So remote methods must handle exceptions.
+
+Important Viva Answers
+What is RMI?
+
+“RMI is a Java technology used for remote communication between distributed applications.”
+
+What is the role of client?
+
+“Client sends booking and cancellation requests.”
+
+What is the role of server?
+
+“Server manages hotel booking information and processes requests.”
+
+What is RMI Registry?
+
+“RMI Registry stores references of remote objects.”
+
+Conclusion
+
+The distributed hotel booking system uses Java RMI for communication between client and server. The server manages booking operations remotely, while clients can access hotel services efficiently through distributed computing
